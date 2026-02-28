@@ -1,0 +1,11 @@
+examples/*/*
+!examples/arduino/**/*.{c,cpp,h,hpp}
+!examples/arduino/**/Makefile
+!examples/platformio/**
+
+*.DS_Store
+
+**/.vscode/
+**/*.code-workspace
+
+**/*.o
