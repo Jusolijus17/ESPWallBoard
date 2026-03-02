@@ -6,7 +6,7 @@
 #include "../ui.h"
 
 lv_obj_t *uic_TabView1;
-lv_obj_t *ui_Screen1 = NULL;lv_obj_t *ui_TabView1 = NULL;lv_obj_t *ui_homepage = NULL;lv_obj_t *ui_TimeLabel = NULL;lv_obj_t *ui_Panel1 = NULL;lv_obj_t *ui_TempContainer = NULL;lv_obj_t *ui_Outside = NULL;lv_obj_t *ui_ExteriorLabel = NULL;lv_obj_t *ui_Container1 = NULL;lv_obj_t *ui_OutsideTempValueLabel = NULL;lv_obj_t *ui_WeatherIcon = NULL;lv_obj_t *ui_Separator = NULL;lv_obj_t *ui_Inside = NULL;lv_obj_t *ui_Container4 = NULL;lv_obj_t *ui_InteriorLabel = NULL;lv_obj_t *ui_HumidityLabel = NULL;lv_obj_t *ui_Container5 = NULL;lv_obj_t *ui_InteriorTempValueLabel = NULL;lv_obj_t *ui_HumidityValueLabel = NULL;lv_obj_t *ui_controlpage = NULL;lv_obj_t *ui_Container2 = NULL;lv_obj_t *ui_Button1 = NULL;lv_obj_t *ui_Container3 = NULL;lv_obj_t *ui_Image2 = NULL;lv_obj_t *ui_Label1 = NULL;
+lv_obj_t *ui_Screen1 = NULL;lv_obj_t *ui_TabView1 = NULL;lv_obj_t *ui_homepage = NULL;lv_obj_t *ui_TimeLabel = NULL;lv_obj_t *ui_Panel1 = NULL;lv_obj_t *ui_TempContainer = NULL;lv_obj_t *ui_Outside = NULL;lv_obj_t *ui_ExteriorLabel = NULL;lv_obj_t *ui_Container1 = NULL;lv_obj_t *ui_OutsideTempValueLabel = NULL;lv_obj_t *ui_WeatherIcon = NULL;lv_obj_t *ui_Separator = NULL;lv_obj_t *ui_Inside = NULL;lv_obj_t *ui_Container4 = NULL;lv_obj_t *ui_InteriorLabel = NULL;lv_obj_t *ui_HumidityLabel = NULL;lv_obj_t *ui_Container5 = NULL;lv_obj_t *ui_InteriorTempValueLabel = NULL;lv_obj_t *ui_HumidityValueLabel = NULL;lv_obj_t *ui_controlpage = NULL;lv_obj_t *ui_Container2 = NULL;lv_obj_t *ui_maisonOffButton = NULL;lv_obj_t *ui_Container3 = NULL;lv_obj_t *ui_Image1 = NULL;lv_obj_t *ui_Label1 = NULL;lv_obj_t *ui_defaultButton = NULL;lv_obj_t *ui_Container6 = NULL;lv_obj_t *ui_Image2 = NULL;lv_obj_t *ui_Label2 = NULL;lv_obj_t *ui_ambianceButton = NULL;lv_obj_t *ui_Container7 = NULL;lv_obj_t *ui_Image3 = NULL;lv_obj_t *ui_Label3 = NULL;
 // event funtions
 
 // build funtions
@@ -19,6 +19,7 @@ lv_obj_remove_flag( ui_Screen1, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
 ui_TabView1 = lv_tabview_create(ui_Screen1);
 lv_tabview_set_tab_bar_position(ui_TabView1,LV_DIR_BOTTOM);
 lv_tabview_set_tab_bar_size(ui_TabView1,40);
+lv_tabview_set_act(ui_TabView1, 0, LV_ANIM_OFF);
 lv_obj_set_width( ui_TabView1, 320);
 lv_obj_set_height( ui_TabView1, 480);
 lv_obj_set_align( ui_TabView1, LV_ALIGN_CENTER );
@@ -33,8 +34,6 @@ lv_obj_set_style_bg_grad_dir(ui_TabView1, LV_GRAD_DIR_VER, LV_PART_MAIN| LV_STAT
 lv_obj_set_style_bg_color(lv_tabview_get_tab_bar(ui_TabView1), lv_color_hex(0xFFFFFF),  LV_PART_MAIN | LV_STATE_DEFAULT );
 lv_obj_set_style_bg_opa(lv_tabview_get_tab_bar(ui_TabView1), 2,  LV_PART_MAIN| LV_STATE_DEFAULT);
 
-lv_obj_set_style_text_color(lv_tabview_get_tab_bar(ui_TabView1), lv_color_hex(0xFFFFFF),  LV_PART_ITEMS | LV_STATE_DEFAULT );
-lv_obj_set_style_text_opa(lv_tabview_get_tab_bar(ui_TabView1), 255,  LV_PART_ITEMS| LV_STATE_DEFAULT);
 lv_obj_set_style_text_font(lv_tabview_get_tab_bar(ui_TabView1), &ui_font_SFCompactDisplayRegular_16,  LV_PART_ITEMS| LV_STATE_DEFAULT);
 
 ui_homepage = lv_tabview_add_tab(ui_TabView1, "Home");
@@ -219,47 +218,120 @@ ui_controlpage = lv_tabview_add_tab(ui_TabView1, "Control");
 
 ui_Container2 = lv_obj_create(ui_controlpage);
 lv_obj_remove_style_all(ui_Container2);
-lv_obj_set_width( ui_Container2, 200);
+lv_obj_set_width( ui_Container2, 220);
 lv_obj_set_height( ui_Container2, LV_SIZE_CONTENT);   /// 50
 lv_obj_set_align( ui_Container2, LV_ALIGN_CENTER );
-lv_obj_set_flex_flow(ui_Container2,LV_FLEX_FLOW_ROW);
+lv_obj_set_flex_flow(ui_Container2,LV_FLEX_FLOW_COLUMN);
 lv_obj_set_flex_align(ui_Container2, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
 lv_obj_remove_flag( ui_Container2, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_style_pad_left(ui_Container2, 10, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_right(ui_Container2, 10, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_top(ui_Container2, 10, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_bottom(ui_Container2, 10, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_row(ui_Container2, 20, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_column(ui_Container2, 0, LV_PART_MAIN| LV_STATE_DEFAULT);
 
-ui_Button1 = lv_button_create(ui_Container2);
-lv_obj_set_height( ui_Button1, 50);
-lv_obj_set_width( ui_Button1, lv_pct(100));
-lv_obj_set_align( ui_Button1, LV_ALIGN_CENTER );
-lv_obj_add_flag( ui_Button1, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_remove_flag( ui_Button1, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
-lv_obj_set_style_radius(ui_Button1, 15, LV_PART_MAIN| LV_STATE_DEFAULT);
-lv_obj_set_style_bg_color(ui_Button1, lv_color_hex(0x3E3E3E), LV_PART_MAIN | LV_STATE_DEFAULT );
-lv_obj_set_style_bg_opa(ui_Button1, 200, LV_PART_MAIN| LV_STATE_DEFAULT);
+ui_maisonOffButton = lv_button_create(ui_Container2);
+lv_obj_set_height( ui_maisonOffButton, 50);
+lv_obj_set_width( ui_maisonOffButton, lv_pct(100));
+lv_obj_set_align( ui_maisonOffButton, LV_ALIGN_CENTER );
+lv_obj_add_flag( ui_maisonOffButton, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
+lv_obj_remove_flag( ui_maisonOffButton, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_style_bg_color(ui_maisonOffButton, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT );
+lv_obj_set_style_bg_opa(ui_maisonOffButton, 150, LV_PART_MAIN| LV_STATE_DEFAULT);
 
-ui_Container3 = lv_obj_create(ui_Button1);
+ui_Container3 = lv_obj_create(ui_maisonOffButton);
 lv_obj_remove_style_all(ui_Container3);
+lv_obj_set_height( ui_Container3, 50);
 lv_obj_set_width( ui_Container3, lv_pct(100));
-lv_obj_set_height( ui_Container3, lv_pct(100));
 lv_obj_set_align( ui_Container3, LV_ALIGN_CENTER );
 lv_obj_set_flex_flow(ui_Container3,LV_FLEX_FLOW_ROW);
 lv_obj_set_flex_align(ui_Container3, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
 lv_obj_remove_flag( ui_Container3, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE );    /// Flags
-lv_obj_set_style_pad_row(ui_Container3, 1, LV_PART_MAIN| LV_STATE_DEFAULT);
-lv_obj_set_style_pad_column(ui_Container3, 15, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_row(ui_Container3, 0, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_column(ui_Container3, 5, LV_PART_MAIN| LV_STATE_DEFAULT);
 
-ui_Image2 = lv_image_create(ui_Container3);
-lv_obj_set_width( ui_Image2, 32);
-lv_obj_set_height( ui_Image2, 32);
-lv_obj_set_align( ui_Image2, LV_ALIGN_CENTER );
-lv_obj_add_flag( ui_Image2, LV_OBJ_FLAG_CLICKABLE );   /// Flags
-lv_obj_remove_flag( ui_Image2, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+ui_Image1 = lv_image_create(ui_Container3);
+lv_image_set_src(ui_Image1, &ui_img_lightbulb_slash_fill_png);
+lv_obj_set_width( ui_Image1, LV_SIZE_CONTENT);  /// 1
+lv_obj_set_height( ui_Image1, LV_SIZE_CONTENT);   /// 1
+lv_obj_set_align( ui_Image1, LV_ALIGN_CENTER );
+lv_obj_add_flag( ui_Image1, LV_OBJ_FLAG_CLICKABLE );   /// Flags
+lv_obj_remove_flag( ui_Image1, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
 
 ui_Label1 = lv_label_create(ui_Container3);
 lv_obj_set_width( ui_Label1, LV_SIZE_CONTENT);  /// 1
 lv_obj_set_height( ui_Label1, LV_SIZE_CONTENT);   /// 1
 lv_obj_set_align( ui_Label1, LV_ALIGN_CENTER );
 lv_label_set_text(ui_Label1,"Maison OFF");
-lv_obj_set_style_text_font(ui_Label1, &ui_font_SFProDisplayLight_16, LV_PART_MAIN| LV_STATE_DEFAULT);
+
+ui_defaultButton = lv_button_create(ui_Container2);
+lv_obj_set_height( ui_defaultButton, 50);
+lv_obj_set_width( ui_defaultButton, lv_pct(100));
+lv_obj_set_align( ui_defaultButton, LV_ALIGN_CENTER );
+lv_obj_add_flag( ui_defaultButton, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
+lv_obj_remove_flag( ui_defaultButton, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_style_bg_color(ui_defaultButton, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT );
+lv_obj_set_style_bg_opa(ui_defaultButton, 150, LV_PART_MAIN| LV_STATE_DEFAULT);
+
+ui_Container6 = lv_obj_create(ui_defaultButton);
+lv_obj_remove_style_all(ui_Container6);
+lv_obj_set_height( ui_Container6, 50);
+lv_obj_set_width( ui_Container6, lv_pct(100));
+lv_obj_set_align( ui_Container6, LV_ALIGN_CENTER );
+lv_obj_set_flex_flow(ui_Container6,LV_FLEX_FLOW_ROW);
+lv_obj_set_flex_align(ui_Container6, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+lv_obj_remove_flag( ui_Container6, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_style_pad_row(ui_Container6, 0, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_column(ui_Container6, 5, LV_PART_MAIN| LV_STATE_DEFAULT);
+
+ui_Image2 = lv_image_create(ui_Container6);
+lv_image_set_src(ui_Image2, &ui_img_sunset_fill_png);
+lv_obj_set_width( ui_Image2, LV_SIZE_CONTENT);  /// 1
+lv_obj_set_height( ui_Image2, LV_SIZE_CONTENT);   /// 1
+lv_obj_set_align( ui_Image2, LV_ALIGN_CENTER );
+lv_obj_add_flag( ui_Image2, LV_OBJ_FLAG_CLICKABLE );   /// Flags
+lv_obj_remove_flag( ui_Image2, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+
+ui_Label2 = lv_label_create(ui_Container6);
+lv_obj_set_width( ui_Label2, LV_SIZE_CONTENT);  /// 1
+lv_obj_set_height( ui_Label2, LV_SIZE_CONTENT);   /// 1
+lv_obj_set_align( ui_Label2, LV_ALIGN_CENTER );
+lv_label_set_text(ui_Label2,"Default");
+
+ui_ambianceButton = lv_button_create(ui_Container2);
+lv_obj_set_height( ui_ambianceButton, 50);
+lv_obj_set_width( ui_ambianceButton, lv_pct(100));
+lv_obj_set_align( ui_ambianceButton, LV_ALIGN_CENTER );
+lv_obj_add_flag( ui_ambianceButton, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
+lv_obj_remove_flag( ui_ambianceButton, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_style_bg_color(ui_ambianceButton, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT );
+lv_obj_set_style_bg_opa(ui_ambianceButton, 150, LV_PART_MAIN| LV_STATE_DEFAULT);
+
+ui_Container7 = lv_obj_create(ui_ambianceButton);
+lv_obj_remove_style_all(ui_Container7);
+lv_obj_set_height( ui_Container7, 50);
+lv_obj_set_width( ui_Container7, lv_pct(100));
+lv_obj_set_align( ui_Container7, LV_ALIGN_CENTER );
+lv_obj_set_flex_flow(ui_Container7,LV_FLEX_FLOW_ROW);
+lv_obj_set_flex_align(ui_Container7, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+lv_obj_remove_flag( ui_Container7, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_style_pad_row(ui_Container7, 0, LV_PART_MAIN| LV_STATE_DEFAULT);
+lv_obj_set_style_pad_column(ui_Container7, 5, LV_PART_MAIN| LV_STATE_DEFAULT);
+
+ui_Image3 = lv_image_create(ui_Container7);
+lv_image_set_src(ui_Image3, &ui_img_dial_medium_fill_png);
+lv_obj_set_width( ui_Image3, LV_SIZE_CONTENT);  /// 1
+lv_obj_set_height( ui_Image3, LV_SIZE_CONTENT);   /// 1
+lv_obj_set_align( ui_Image3, LV_ALIGN_CENTER );
+lv_obj_add_flag( ui_Image3, LV_OBJ_FLAG_CLICKABLE );   /// Flags
+lv_obj_remove_flag( ui_Image3, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+
+ui_Label3 = lv_label_create(ui_Container7);
+lv_obj_set_width( ui_Label3, LV_SIZE_CONTENT);  /// 1
+lv_obj_set_height( ui_Label3, LV_SIZE_CONTENT);   /// 1
+lv_obj_set_align( ui_Label3, LV_ALIGN_CENTER );
+lv_label_set_text(ui_Label3,"Ambiance Patio");
 
 uic_TabView1 = ui_TabView1;
 
@@ -292,9 +364,17 @@ ui_InteriorTempValueLabel= NULL;
 ui_HumidityValueLabel= NULL;
 ui_controlpage= NULL;
 ui_Container2= NULL;
-ui_Button1= NULL;
+ui_maisonOffButton= NULL;
 ui_Container3= NULL;
-ui_Image2= NULL;
+ui_Image1= NULL;
 ui_Label1= NULL;
+ui_defaultButton= NULL;
+ui_Container6= NULL;
+ui_Image2= NULL;
+ui_Label2= NULL;
+ui_ambianceButton= NULL;
+ui_Container7= NULL;
+ui_Image3= NULL;
+ui_Label3= NULL;
 
 }

@@ -35,6 +35,10 @@ const char* MQTT_HOST = "192.168.2.186";
 const int MQTT_PORT = 1883;
 const char* MQTT_TOPIC_OUTDOOR_TEMP = "home/exterieur/temperature";
 
+// Configuration Serveur de Scènes
+const char* SCENE_SERVER_HOST = "192.168.2.186";  // Changer selon votre serveur
+const int SCENE_SERVER_PORT = 51828;
+
 // Configuration Météo (Open-Meteo API - pour les icônes uniquement)
 const float LATITUDE = 45.671018;
 const float LONGITUDE = -73.944160;
@@ -208,6 +212,61 @@ private:
   unsigned long last_weather_update = 0;
   unsigned long last_sensor_update = 0;
   
+  // Fonction pour envoyer une requête GET pour basculer une scène
+  static void sendSceneToggle(const char* scene_name) {
+    if (WiFi.status() != WL_CONNECTED) {
+      Serial.println("WiFi not connected, cannot send scene toggle");
+      return;
+    }
+    
+    HTTPClient http;
+    String url = "http://" + String(SCENE_SERVER_HOST) + ":" + 
+                 String(SCENE_SERVER_PORT) + "/?accessoryId=" + String(scene_name) + "&state=true";
+    
+    Serial.print("Sending GET to: ");
+    Serial.println(url);
+    
+    http.begin(url);
+    http.setTimeout(5000);
+    
+    int httpCode = http.GET();
+    
+    Serial.print("HTTP Response code: ");
+    Serial.println(httpCode);
+    
+    if (httpCode > 0) {
+      if (httpCode == 200 || httpCode == 201) {
+        String response = http.getString();
+        Serial.print("Response: ");
+        Serial.println(response);
+      } else {
+        Serial.print("Error response: ");
+        Serial.println(http.getString());
+      }
+    } else {
+      Serial.print("HTTP GET failed, error: ");
+      Serial.println(http.errorToString(httpCode));
+    }
+    
+    http.end();
+  }
+  
+  // Gestionnaires d'événements pour les boutons
+  static void onMaisonOffButtonClick(lv_event_t* e) {
+    Serial.println("Maison Off button clicked");
+    sendSceneToggle("maison-off");
+  }
+  
+  static void onDefaultButtonClick(lv_event_t* e) {
+    Serial.println("Default button clicked");
+    sendSceneToggle("default");
+  }
+  
+  static void onAmbianceButtonClick(lv_event_t* e) {
+    Serial.println("Ambiance Patio button clicked");
+    sendSceneToggle("ambiance-patio");
+  }
+  
   // Reconnexion MQTT
   void reconnectMQTT() {
     if (!mqttClient.connected()) {
@@ -370,6 +429,14 @@ public:
       lv_label_set_text(ui_TimeLabel, "WiFi Error");
     }
     
+    // Attacher les gestionnaires d'événements aux boutons
+    Serial.println("Attaching button event handlers...");
+    lv_obj_add_event_cb(ui_maisonOffButton, onMaisonOffButtonClick, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_event_cb(ui_defaultButton, onDefaultButtonClick, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_event_cb(ui_ambianceButton, onAmbianceButtonClick, LV_EVENT_CLICKED, NULL);
+    Serial.println("Button event handlers attached!");
+    
+    Serial.println("=== INITIALIZATION COMPLETE ===");
     return true;
   }
 

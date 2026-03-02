@@ -35,13 +35,16 @@ extern lv_obj_t *ui____initial_actions0;
 
 // IMAGES AND IMAGE SETS
 LV_IMG_DECLARE( ui_img_snow_png);   // assets/snow.png
+LV_IMG_DECLARE( ui_img_lightbulb_slash_fill_png);   // assets/lightbulb.slash.fill.png
+LV_IMG_DECLARE( ui_img_sunset_fill_png);   // assets/sunset.fill.png
+LV_IMG_DECLARE( ui_img_dial_medium_fill_png);   // assets/dial.medium.fill.png
 LV_IMG_DECLARE( ui_img_1580211238);   // assets/cloudy-night.png
 LV_IMG_DECLARE( ui_img_cloudy_png);   // assets/cloudy.png
+LV_IMG_DECLARE( ui_img_partlysunny_png);   // assets/partlySunny.png
 LV_IMG_DECLARE( ui_img_rainy_png);   // assets/rainy.png
 LV_IMG_DECLARE( ui_img_starnight_png);   // assets/starNight.png
-LV_IMG_DECLARE( ui_img_thunderstorm_png);   // assets/thunderstorm.png
 LV_IMG_DECLARE( ui_img_sunny_png);   // assets/sunny.png
-LV_IMG_DECLARE( ui_img_partlysunny_png);   // assets/partlySunny.png
+LV_IMG_DECLARE( ui_img_thunderstorm_png);   // assets/thunderstorm.png
 
 // FONTS
 LV_FONT_DECLARE( ui_font_SFCompactDisplayRegular_16);

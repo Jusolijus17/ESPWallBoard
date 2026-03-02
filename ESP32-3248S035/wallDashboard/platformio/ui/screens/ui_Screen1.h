@@ -34,10 +34,18 @@ extern lv_obj_t *ui_InteriorTempValueLabel;
 extern lv_obj_t *ui_HumidityValueLabel;
 extern lv_obj_t *ui_controlpage;
 extern lv_obj_t *ui_Container2;
-extern lv_obj_t *ui_Button1;
+extern lv_obj_t *ui_maisonOffButton;
 extern lv_obj_t *ui_Container3;
-extern lv_obj_t *ui_Image2;
+extern lv_obj_t *ui_Image1;
 extern lv_obj_t *ui_Label1;
+extern lv_obj_t *ui_defaultButton;
+extern lv_obj_t *ui_Container6;
+extern lv_obj_t *ui_Image2;
+extern lv_obj_t *ui_Label2;
+extern lv_obj_t *ui_ambianceButton;
+extern lv_obj_t *ui_Container7;
+extern lv_obj_t *ui_Image3;
+extern lv_obj_t *ui_Label3;
 // CUSTOM VARIABLES
 extern lv_obj_t *uic_TabView1;
 
