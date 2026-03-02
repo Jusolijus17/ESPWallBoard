@@ -7,9 +7,14 @@
 #include <PubSubClient.h>
 #include <ArduinoOTA.h>
 #include <time.h>
+#include "telnet_logger.hpp"
 
 // Include SquareLine Studio UI
 #include "../ui/ui.h"
+
+// Web logs
+TelnetLogger Logger;
+#define Serial Logger
 
 // Configuration WiFi et NTP
 const char* WIFI_SSID = "Wi-Fi du 17240";          
@@ -192,6 +197,8 @@ bool fetchWeatherCode(int &weatherCode, bool &isDay) {
 //
 // NOTE: Do NOT make any lvgl API calls from the View constructor. These must be
 //       performed in the View::init() method.
+
+extern bsp::ESP323248S035C<class Main> target;
 class Main: public bsp::View {
 private:
   float indoor_temperature = 0.0;
@@ -236,6 +243,9 @@ public:
     Serial.print("Connecting to WiFi: ");
     Serial.println(WIFI_SSID);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+    // Web logs
+    Logger.begin(23);
     
     // Show "Connecting..." on display
     lv_label_set_text(ui_TimeLabel, "--:--");
@@ -366,6 +376,22 @@ public:
   void update(msecu32_t const now) override {
     // Handle OTA updates
     ArduinoOTA.handle();
+
+    // Web logs
+    Logger.loop();
+
+    // Backlight control based on ambient light
+    int light = target.hw<bsp::cds_type>().get();
+
+    uint16_t backlight;
+    if (light <= 1000) {
+        backlight = 255;   // 100%
+    } else if (light <= 2200) {
+        backlight = 128;   // 50%
+    } else {
+        backlight = 76;    // 30%
+    }
+    bsp::tpc_type::set_backlight(backlight);
     
     // Maintain MQTT connection
     if (!mqttClient.connected()) {
